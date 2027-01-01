@@ -74,3 +74,15 @@ test('ein Passwort mit zehn Zeichen reicht', async () => {
   process.env.ADMIN_PASSWORT = 'zehn-zeich';
   assert.equal((await ruf(sitzung, 'POST', { benutzer: 'chef', passwort: 'zehn-zeich' })).code, 200);
 });
+test('nur genau die Zugangsdaten aus der Umgebung öffnen den Admin-Bereich', async () => {
+  const falsch = [
+    { benutzer: 'chef', passwort: 'irgendetwas' }, { benutzer: 'jemand', passwort: zugang.passwort },
+    { benutzer: 'chef', passwort: '' }, { benutzer: '', passwort: '' }, {},
+    { benutzer: 'chef', passwort: zugang.passwort.toUpperCase() }, { benutzer: ['chef'], passwort: { a: 1 } },
+  ];
+  for (const f of falsch) {
+    const r = await ruf(sitzung, 'POST', f);
+    assert.equal(r.code, 401); assert.equal(r.kopf['Set-Cookie'], undefined);
+  }
+  assert.equal((await ruf(sitzung, 'POST', zugang)).code, 200);
+});
