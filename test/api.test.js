@@ -50,7 +50,7 @@ test('falsches Passwort und zu viele Versuche', async () => {
 });
 test('ohne eingerichteten Zugang ist die Anmeldung gesperrt', async () => {
   process.env.ADMIN_PASSWORT = ''; assert.equal((await ruf(sitzung, 'POST', { benutzer: 'chef', passwort: '' })).code, 503);
-  process.env.ADMIN_PASSWORT = 'kurz'; assert.equal((await ruf(sitzung, 'POST', { benutzer: 'chef', passwort: 'kurz' })).code, 503);
+  process.env.ADMIN_PASSWORT = 'neun-zei.'; assert.equal((await ruf(sitzung, 'POST', { benutzer: 'chef', passwort: 'neun-zei.' })).code, 503);
 });
 test('ungültige Anfragen, Spam und fremde Seiten', async () => {
   for (const x of [{ name: '' }, { email: 'falsch' }, { nachricht: 'kurz' }]) assert.equal((await ruf(kontakt, 'POST', { ...gut, ...x })).code, 400);
@@ -70,3 +70,7 @@ test('Datenbankfehler wird ehrlich gemeldet', async () => {
   assert.equal((await ruf(kontakt, 'POST', gut)).code, 503);
 });
 test('ohne JavaScript folgt die Danke-Seite', async () => { assert.equal((await ruf(kontakt, 'POST', gut, { accept: 'text/html' })).ziel, '/danke'); });
+test('ein Passwort mit zehn Zeichen reicht', async () => {
+  process.env.ADMIN_PASSWORT = 'zehn-zeich';
+  assert.equal((await ruf(sitzung, 'POST', { benutzer: 'chef', passwort: 'zehn-zeich' })).code, 200);
+});

@@ -16,7 +16,7 @@ Réglages dans Vercel :
 1. **Storage → Create Database → Neon**, région Frankfurt, puis relier la base au projet. Vercel ajoute `DATABASE_URL` tout seul.
 2. **Settings → Environment Variables** :
    - `ADMIN_BENUTZER` : l'identifiant de connexion
-   - `ADMIN_PASSWORT` : un mot de passe d'au moins 12 caractères
+   - `ADMIN_PASSWORT` : un mot de passe d'au moins 10 caractères
    - `KONTAKT_EMAIL` : l'adresse affichée sur le site
 
 Ne jamais mettre ces valeurs dans le code. Après un changement, relancer un déploiement. Changer le mot de passe déconnecte tout le monde.

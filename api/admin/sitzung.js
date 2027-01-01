@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST, DELETE');
     return res.status(405).json({ fehler: 'Non autorisé.' });
   }
-  if (!eingerichtet()) return res.status(503).json({ fehler: 'L’accès admin n’est pas encore réglé dans Vercel (ADMIN_BENUTZER et ADMIN_PASSWORT, 12 caractères minimum).' });
+  if (!eingerichtet()) return res.status(503).json({ fehler: 'L’accès admin n’est pas encore réglé dans Vercel (ADMIN_BENUTZER et ADMIN_PASSWORT, 10 caractères minimum).' });
   try {
     if (await zuViele('anmeldung', absender(req), 8, 15) || await zuViele('anmeldung', 'alle', 60, 15)) {
       return res.status(429).json({ fehler: 'Trop d’essais. Réessayez dans 15 minutes.' });
