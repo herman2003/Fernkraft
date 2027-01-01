@@ -1,0 +1,14 @@
+<section class="zwei-spalten-oben">
+<div class="spalte-kontakt"><h1 class="h1">Auf welcher Seite der Brücke stehen Sie?</h1><p class="lead-voll">Ob Unternehmen in Deutschland oder Talent in Kamerun: Schreiben Sie uns kurz, was Sie suchen.</p><p class="text-breit">Fernkraft ist in Entwicklung. Wir lesen jede Nachricht und melden uns persönlich. Für Talente ist der Service kostenlos.</p><p class="text-breit">{{emailZeile}}<br>Telefon: <a href="tel:{{telefon}}" class="link">{{telefonAnzeige}}</a></p></div>
+<form class="formular" action="/api/kontakt" method="post">
+<fieldset class="gruppe"><legend class="legende">Ich bin</legend>
+<div class="wahl-reihe"><label class="wahl"><input type="radio" name="seite" value="unternehmen" id="u" checked class="wahl-punkt">ein Unternehmen</label><label class="wahl"><input type="radio" name="seite" value="talent" id="t" class="wahl-punkt">ein Talent</label></div></fieldset>
+<div class="stapel-8"><label for="name" class="label">Name</label><input id="name" name="name" required maxlength="120" type="text" autocomplete="name" class="feld"></div>
+<div class="stapel-8"><label for="mail" class="label">E-Mail</label><input id="mail" name="email" required maxlength="200" type="email" autocomplete="email" class="feld"></div>
+<div class="stapel-8"><label for="text" class="label">Was suchen Sie?</label><textarea id="text" name="nachricht" required minlength="10" maxlength="5000" rows="5" class="textfeld"></textarea></div>
+<div class="falle" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="senden">Nachricht senden</button>
+<p class="meldung" role="status" hidden></p>
+<p class="hinweis">Wir nutzen Ihre Angaben nur, um Ihnen zu antworten. Mehr dazu in der <a href="/datenschutz" class="link">Datenschutzerklärung</a>.</p>
+</form>
+</section>
