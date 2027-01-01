@@ -29,7 +29,7 @@ if (formular) {
   if (new URLSearchParams(location.search).get('ich') === 'talent') formular.querySelector('#t').checked = true;
   const meldung = formular.querySelector('.meldung');
   const senden = formular.querySelector('.senden');
-  const problem = 'Die Nachricht konnte nicht gesendet werden. Bitte rufen Sie uns an oder versuchen Sie es später noch einmal.';
+  const problem = 'Ihre Anfrage konnte nicht gespeichert werden. Bitte rufen Sie uns an oder versuchen Sie es später noch einmal.';
   const zeige = (text, fehler) => {
     meldung.textContent = text;
     meldung.classList.toggle('fehler', fehler);
@@ -48,7 +48,7 @@ if (formular) {
       const daten = await antwort.json().catch(() => ({}));
       if (antwort.ok) {
         formular.reset();
-        zeige('Danke für Ihre Nachricht. Wir melden uns bei Ihnen.', false);
+        zeige('Vielen Dank! Ihre Anfrage ist gespeichert. Wir kontaktieren Sie.', false);
       } else zeige(daten.fehler || problem, true);
     } catch {
       zeige(problem, true);

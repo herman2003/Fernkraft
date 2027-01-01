@@ -103,7 +103,8 @@ ${inhalt.trim()}
 `);
 }
 
-await writeFile('dist/robots.txt', `User-agent: *\nDisallow: /api/\n${config.beiGoogleSichtbar ? `\nSitemap: ${basis}/sitemap.xml\n` : ''}`);
+await writeFile('dist/admin.html', await readFile('src/admin.html', 'utf8'));
+await writeFile('dist/robots.txt', `User-agent: *\nDisallow: /api/\nDisallow: /admin\n${config.beiGoogleSichtbar ? `\nSitemap: ${basis}/sitemap.xml\n` : ''}`);
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${seiten.filter((s) => !s[4]).map(([p]) => `<url><loc>${basis}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 const offen = [!config.strasse && 'strasse', !config.registernummer && 'registernummer', !config.domain && 'domain', !email && 'KONTAKT_EMAIL (Vercel)'].filter(Boolean);

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Fernkraft</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/admin.css">
+<script src="/assets/admin.js" defer></script>
+</head>
+<body>
+<header class="kopf"><div class="kopf-innen"><span class="marke">Fernkraft Admin</span><button id="abmelden" class="neben" type="button" hidden>Se déconnecter</button></div></header>
+<main class="admin">
+<noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+<form id="anmeldung" class="anmeldung" hidden>
+<h1 class="h2">Connexion</h1>
+<div class="stapel-8"><label class="label" for="benutzer">Identifiant</label><input class="feld" id="benutzer" name="benutzer" autocomplete="username" required></div>
+<div class="stapel-8"><label class="label" for="passwort">Mot de passe</label><input class="feld" id="passwort" name="passwort" type="password" autocomplete="current-password" required></div>
+<button class="senden" type="submit">Se connecter</button>
+</form>
+<p id="meldung" class="meldung fehler" role="alert" hidden></p>
+<section id="liste" hidden>
+<div class="leiste"><h1 class="h2">Demandes</h1><button id="neu-laden" class="neben" type="button">Actualiser</button></div>
+<div class="filter" role="group" aria-label="Filtrer les demandes">
+<button type="button" data-filter="alle" aria-pressed="true"></button>
+<button type="button" data-filter="neu" aria-pressed="false"></button>
+<button type="button" data-filter="unternehmen" aria-pressed="false"></button>
+<button type="button" data-filter="talent" aria-pressed="false"></button>
+</div>
+<div id="anfragen" class="anfragen" aria-live="polite"></div>
+</section>
+</main>
+</body>
+</html>

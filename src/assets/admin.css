@@ -1,0 +1,20 @@
+.admin { max-width: 1000px; width: 100%; margin: 0 auto; padding: 32px 24px 72px; display: flex; flex-direction: column; gap: 20px; }
+.anmeldung { width: 100%; max-width: 420px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 20px; }
+.neben { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 16px; border: 2px solid var(--gruen); border-radius: 6px; background: transparent; color: var(--gruen); cursor: pointer; }
+.neben:hover { background: var(--gruen); color: var(--creme); }
+.neben.loeschen { border-color: #7A1F0C; color: #7A1F0C; }
+.neben.loeschen:hover { background: #7A1F0C; color: var(--weiss); }
+.leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.filter button { font: inherit; font-size: 16px; min-height: 44px; padding: 0 16px; border: 1px solid var(--rand); border-radius: 6px; background: var(--weiss); color: var(--tinte); cursor: pointer; }
+.filter button[aria-pressed="true"] { background: var(--gruen); border-color: var(--gruen); color: var(--creme); }
+.anfragen { display: flex; flex-direction: column; gap: 16px; }
+.anfrage { background: var(--weiss); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.anfrage h2 { margin: 0; font-size: 21px; line-height: 1.3; overflow-wrap: anywhere; }
+.anfrage p { margin: 0; overflow-wrap: anywhere; }
+.anfrage .angaben { color: var(--grau); font-size: 16px; }
+.anfrage .angaben a { color: var(--gruen); }
+.anfrage .inhalt-text { white-space: pre-wrap; }
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 16px; }
+.aktionen select { font: inherit; min-height: 44px; padding: 0 12px; border: 2px solid var(--rand); border-radius: 6px; background: var(--weiss); color: var(--tinte); }
+.leer { color: var(--grau); }

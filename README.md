@@ -7,14 +7,19 @@ Site vitrine en allemand : le pont entre les talents au Cameroun et les entrepri
 npm install
 npm start
 ```
-Puis ouvrir http://localhost:3000. En local, le formulaire n'envoie rien : le message s'affiche dans le terminal.
+Puis ouvrir http://localhost:3000. En local, la base de données est seulement un test en mémoire. L'identifiant de test pour /admin s'affiche dans le terminal.
 
-## Réglages dans Vercel (Settings → Environment Variables)
-- `KONTAKT_EMAIL` : l'adresse affichée sur le site et qui reçoit les messages
-- `GMAIL_USER` : l'adresse Gmail qui envoie
-- `GMAIL_APP_PASSWORD` : un « mot de passe d'application » Google (16 lettres, demande la validation en deux étapes)
+## Formulaire et espace admin
+Les demandes du formulaire sont enregistrées dans une base Neon (tables créées automatiquement). On les lit sur `/admin`.
 
-Ne jamais mettre ces valeurs dans le code. Après un changement, relancer un déploiement.
+Réglages dans Vercel :
+1. **Storage → Create Database → Neon**, région Frankfurt, puis relier la base au projet. Vercel ajoute `DATABASE_URL` tout seul.
+2. **Settings → Environment Variables** :
+   - `ADMIN_BENUTZER` : l'identifiant de connexion
+   - `ADMIN_PASSWORT` : un mot de passe d'au moins 12 caractères
+   - `KONTAKT_EMAIL` : l'adresse affichée sur le site
+
+Ne jamais mettre ces valeurs dans le code. Après un changement, relancer un déploiement. Changer le mot de passe déconnecte tout le monde.
 
 ## Avant l'ouverture au public, dans `config.json`
 - remplir `strasse` et `registernummer` (Impressum)
@@ -27,4 +32,4 @@ Faire relire l'Impressum et la Datenschutzerklärung par un juriste.
 - Textes : `src/seiten/`
 - Titres et descriptions Google : en haut de `build.mjs`
 - Couleurs : au début de `src/assets/grund.css`
-- Tests du formulaire : `npm test`
+- Tests du formulaire et de l'admin : `npm test`
